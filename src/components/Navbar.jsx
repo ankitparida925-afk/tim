@@ -1,67 +1,83 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import logoImage from '../assets/logo.png';
+import { ChevronDown, Menu, X } from 'lucide-react';
 
-const Navbar = ({ onBookClick }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const location = useLocation();
-  
+const Navbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
-    <nav className="bg-white py-5 shadow-sm sticky top-0 z-50">
-      <div className="max-w-[1200px] mx-auto px-5 flex justify-between items-center bg-white relative z-50">
-        <Link to="/" className="flex items-center gap-3">
-          <img src={logoImage} alt="Mehaks Makeover Logo" className="h-14 w-auto object-contain drop-shadow-md rounded-md" />
-          <div className="flex flex-col">
-            <h3 className="text-xl m-0 tracking-[2px] leading-none uppercase text-gold font-heading">MEHAKS</h3>
-            <span className="text-[10px] tracking-[4px] text-text-gray font-body mt-1">MAKEOVER</span>
-          </div>
-        </Link>
-        
-        <ul className="hidden lg:flex gap-8 m-0 p-0 list-none font-body">
-          <li className="relative">
-            <Link to="/" className={`text-[12px] uppercase transition-colors ${location.pathname === '/' ? 'font-bold text-black' : 'font-semibold text-text-gray hover:text-black'}`}>HOME</Link>
-          </li>
-          <li><Link to="/about" className={`text-[12px] uppercase transition-colors ${location.pathname === '/about' ? 'font-bold text-black' : 'font-semibold text-text-gray hover:text-black'}`}>ABOUT US</Link></li>
-          <li><Link to="/services" className={`text-[12px] uppercase transition-colors ${location.pathname === '/services' ? 'font-bold text-black' : 'font-semibold text-text-gray hover:text-black'}`}>SERVICES</Link></li>
-          <li><Link to="/training" className={`text-[12px] uppercase transition-colors ${location.pathname === '/training' ? 'font-bold text-black' : 'font-semibold text-text-gray hover:text-black'}`}>TRAINING</Link></li>
-          <li><Link to="/gallery" className={`text-[12px] uppercase transition-colors ${location.pathname === '/gallery' ? 'font-bold text-black' : 'font-semibold text-text-gray hover:text-black'}`}>GALLERY</Link></li>
-          <li><Link to="/contact" className={`text-[12px] uppercase transition-colors ${location.pathname === '/contact' ? 'font-bold text-black' : 'font-semibold text-text-gray hover:text-black'}`}>CONTACT</Link></li>
-        </ul>
-
-        <button 
-          onClick={onBookClick}
-          className="hidden lg:block bg-black text-gold border border-gold px-6 py-3 text-[11px] font-bold uppercase tracking-wider transition-colors duration-300 hover:bg-gold hover:text-black"
-        >
-          BOOK APPOINTMENT
-        </button>
-
-        <button className="lg:hidden p-2 text-black" onClick={() => setIsOpen(!isOpen)}>
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            {isOpen ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /> : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />}
+    <nav className="absolute top-0 left-0 w-full z-50 px-6 lg:px-12 py-6 flex items-center justify-between font-sans">
+      
+      {/* Logo */}
+      <div className="flex items-center gap-2 cursor-pointer z-50">
+        <div className="relative w-9 h-9 flex items-center justify-center">
+          {/* Back bubble */}
+          <svg viewBox="0 0 24 24" className="absolute w-7 h-7 -top-0.5 -left-0.5 text-white/40 fill-current">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
           </svg>
+          {/* Front bubble */}
+          <svg viewBox="0 0 24 24" className="absolute w-7 h-7 bottom-0.5 right-0.5 text-white/90 fill-current">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <circle cx="9" cy="11" r="1" className="fill-[#4a348b]"/>
+            <circle cx="13" cy="11" r="1" className="fill-[#4a348b]"/>
+            <circle cx="17" cy="11" r="1" className="fill-[#4a348b]"/>
+          </svg>
+        </div>
+        <span className="text-xl font-bold tracking-tight text-white ml-1">meetmind.ai</span>
+      </div>
+
+      {/* Desktop Navigation */}
+      <div className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-10 text-[15px] font-medium text-white/95">
+        <a href="#product" className="flex items-center gap-1.5 hover:text-white transition-colors">
+          Product <ChevronDown className="w-3.5 h-3.5 opacity-80 stroke-[2.5]" />
+        </a>
+        <a href="#solutions" className="flex items-center gap-1.5 hover:text-white transition-colors">
+          Solutions <ChevronDown className="w-3.5 h-3.5 opacity-80 stroke-[2.5]" />
+        </a>
+        <a href="#resources" className="flex items-center gap-1.5 hover:text-white transition-colors">
+          Resources <ChevronDown className="w-3.5 h-3.5 opacity-80 stroke-[2.5]" />
+        </a>
+        <a href="#company" className="flex items-center gap-1.5 hover:text-white transition-colors">
+          Company <ChevronDown className="w-3.5 h-3.5 opacity-80 stroke-[2.5]" />
+        </a>
+        <a href="#pricing" className="hover:text-white transition-colors">
+          Pricing
+        </a>
+      </div>
+
+      {/* Desktop Right Actions */}
+      <div className="hidden lg:flex items-center gap-8">
+        <a href="#login" className="text-[15px] font-medium hover:text-white text-white/95 transition-colors">
+          Login
+        </a>
+        <button className="bg-white text-[#4a348b] px-5 py-2.5 rounded-[10px] text-[15px] font-semibold hover:bg-white/90 transition-colors shadow-sm">
+          Get Started
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      <div className={`lg:hidden absolute top-full left-0 w-full bg-white shadow-md transition-all duration-300 overflow-hidden ${isOpen ? 'max-h-[400px] border-t border-gray-100' : 'max-h-0'}`}>
-        <div className="px-5 py-6 flex flex-col gap-4 text-center font-body">
-          <Link to="/" onClick={() => setIsOpen(false)} className={`text-[12px] uppercase ${location.pathname === '/' ? 'font-bold text-black' : 'font-semibold text-text-gray'}`}>HOME</Link>
-          <Link to="/about" onClick={() => setIsOpen(false)} className={`text-[12px] uppercase ${location.pathname === '/about' ? 'font-bold text-black' : 'font-semibold text-text-gray'}`}>ABOUT US</Link>
-          <Link to="/services" onClick={() => setIsOpen(false)} className={`text-[12px] uppercase ${location.pathname === '/services' ? 'font-bold text-black' : 'font-semibold text-text-gray'}`}>SERVICES</Link>
-          <Link to="/training" onClick={() => setIsOpen(false)} className={`text-[12px] uppercase ${location.pathname === '/training' ? 'font-bold text-black' : 'font-semibold text-text-gray'}`}>TRAINING</Link>
-          <Link to="/gallery" onClick={() => setIsOpen(false)} className={`text-[12px] uppercase ${location.pathname === '/gallery' ? 'font-bold text-black' : 'font-semibold text-text-gray'}`}>GALLERY</Link>
-          <Link to="/contact" onClick={() => setIsOpen(false)} className={`text-[12px] uppercase ${location.pathname === '/contact' ? 'font-bold text-black' : 'font-semibold text-text-gray'}`}>CONTACT</Link>
-          <button 
-            onClick={() => {
-              setIsOpen(false);
-              onBookClick();
-            }}
-            className="mt-2 bg-black text-gold border border-gold px-6 py-3 text-[11px] font-bold uppercase tracking-wider mx-auto"
-          >
-            BOOK APPOINTMENT
+      {/* Mobile Menu Toggle */}
+      <button 
+        className="lg:hidden text-white z-50 p-2"
+        onClick={() => setIsMenuOpen(!isMenuOpen)}
+      >
+        {isMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
+      </button>
+
+      {/* Mobile Menu Overlay */}
+      {isMenuOpen && (
+        <div className="fixed inset-0 bg-[#4a348b] z-40 flex flex-col items-center justify-center gap-8 text-xl font-medium text-white">
+          <a href="#product" className="hover:text-[#ebadcd]" onClick={() => setIsMenuOpen(false)}>Product</a>
+          <a href="#solutions" className="hover:text-[#ebadcd]" onClick={() => setIsMenuOpen(false)}>Solutions</a>
+          <a href="#resources" className="hover:text-[#ebadcd]" onClick={() => setIsMenuOpen(false)}>Resources</a>
+          <a href="#company" className="hover:text-[#ebadcd]" onClick={() => setIsMenuOpen(false)}>Company</a>
+          <a href="#pricing" className="hover:text-[#ebadcd]" onClick={() => setIsMenuOpen(false)}>Pricing</a>
+          <div className="w-16 h-[1px] bg-white/20 my-2"></div>
+          <a href="#login" className="hover:text-[#ebadcd]" onClick={() => setIsMenuOpen(false)}>Login</a>
+          <button className="bg-white text-[#4a348b] px-8 py-3 rounded-[10px] font-semibold mt-4" onClick={() => setIsMenuOpen(false)}>
+            Get Started
           </button>
         </div>
-      </div>
+      )}
+
     </nav>
   );
 };

@@ -1,54 +1,35 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import React, { useState } from 'react';
-import './index.css';
-import ScrollToTop from './components/ScrollToTop';
-import TopBar from './components/TopBar';
+import React from 'react';
 import Navbar from './components/Navbar';
-import FooterSection from './components/FooterSection';
-import HomePage from './pages/HomePage';
-import AboutUsPage from './pages/AboutUsPage';
-import ServicesPage from './pages/ServicesPage';
-import TrainingPage from './pages/TrainingPage';
-import ContactPage from './pages/ContactPage';
-import GalleryPage from './pages/GalleryPage';
-import AppointmentModal from './components/AppointmentModal';
-import EnrollmentModal from './components/EnrollmentModal';
+import HeroSection from './components/HeroSection';
+import TrustedBy from './components/TrustedBy';
+import HowItWorks from './components/HowItWorks';
+import Features from './components/Features';
+import WorkflowSection from './components/WorkflowSection';
+import Integrations from './components/Integrations';
+import FinalCTA from './components/FinalCTA';
+import Footer from './components/Footer';
 
 function App() {
-  const [isBookModalOpen, setIsBookModalOpen] = useState(false);
-  const [isEnrollModalOpen, setIsEnrollModalOpen] = useState(false);
-
   return (
-    <Router>
-      <ScrollToTop />
-      <div className="font-body">
-        <TopBar />
-        <Navbar onBookClick={() => setIsBookModalOpen(true)} />
-        
-        <Routes>
-          <Route path="/" element={<HomePage onBookClick={() => setIsBookModalOpen(true)} />} />
-          <Route path="/about" element={<AboutUsPage />} />
-          <Route path="/services" element={<ServicesPage onBookClick={() => setIsBookModalOpen(true)} />} />
-          <Route path="/training" element={<TrainingPage onEnrollClick={() => setIsEnrollModalOpen(true)} />} />
-          <Route path="/gallery" element={<GalleryPage />} />
-          <Route path="/contact" element={<ContactPage />} />
-        </Routes>
-        
-        <FooterSection />
-
-        {/* Global Appointment Booking Modal */}
-        <AppointmentModal 
-          isOpen={isBookModalOpen} 
-          onClose={() => setIsBookModalOpen(false)} 
-        />
-
-        {/* Global Course Enrollment Modal */}
-        <EnrollmentModal 
-          isOpen={isEnrollModalOpen}
-          onClose={() => setIsEnrollModalOpen(false)}
-        />
-      </div>
-    </Router>
+    <div className="min-h-screen bg-[#4a348b] text-white overflow-hidden font-sans flex flex-col relative">
+      <Navbar />
+      
+      {/* 
+        The main content is relative and elevated (z-10) with a shadow. 
+        This is required to hide the fixed footer behind it until you scroll past this container, 
+        creating the beautiful shutter reveal effect!
+      */}
+      <main className="flex-grow bg-white relative z-10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+        <HeroSection />
+        <TrustedBy />
+        <HowItWorks />
+        <Features />
+        <WorkflowSection />
+        <Integrations />
+        <FinalCTA />
+      </main>
+      <Footer />
+    </div>
   );
 }
 
