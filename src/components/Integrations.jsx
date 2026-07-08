@@ -28,7 +28,8 @@ const Integrations = () => {
   });
 
   // Map the SMOOTHED scroll progress to horizontal translation
-  const x = useTransform(smoothProgress, [0, 1], ["0%", "-15%"]);
+  // Use fixed pixels so it scrolls a consistent, satisfying amount on both mobile and desktop
+  const x = useTransform(smoothProgress, [0, 1], ["0px", "-800px"]);
 
   return (
     <section ref={sectionRef} className="w-full relative min-h-[600px] lg:min-h-[800px] flex flex-col items-center font-sans overflow-hidden bg-[#f1f5f9] py-20">
@@ -36,7 +37,7 @@ const Integrations = () => {
       {/* Moving Background & Logos Layer */}
       <motion.div 
         style={{ x }}
-        className="absolute top-0 left-0 h-full w-[200vw] z-0 pointer-events-none"
+        className="absolute top-0 left-0 h-full w-[3500px] z-0 pointer-events-none"
       >
         {/* SVG Tile Grid Pattern */}
         <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -54,7 +55,7 @@ const Integrations = () => {
 
         {/* Logos Overlay */}
         <div className="absolute inset-0 w-full h-full">
-          {[0, 3, 1, 4, 2, 0, 1, 3, 4, 2, 3, 0, 4, 1, 2, 0, 4, 3, 1, 2, 4, 0, 3, 2, 1, 4, 2, 0, 3, 1].map((logoIndex, i) => {
+          {[0, 3, 1, 4, 2, 0, 1, 3, 4, 2, 3, 0, 4, 1, 2, 0, 4, 3, 1, 2, 4, 0, 3, 2].map((logoIndex, i) => {
             const row4LogosData = [
               { src: pipedriveLogo, className: "w-24 h-24 drop-shadow-md object-contain" },
               { src: unnamedLogo, className: "w-24 h-24 rounded-2xl drop-shadow-md object-contain mix-blend-multiply" },
@@ -75,7 +76,7 @@ const Integrations = () => {
             );
           })}
 
-          {[0, 2, 3, 1, 0, 3, 2, 0, 1, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 1, 3, 0, 1, 2, 3, 1, 0, 2, 1, 3].map((logoIndex, i) => {
+          {[0, 2, 3, 1, 0, 3, 2, 0, 1, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 1, 3, 0, 1, 2].map((logoIndex, i) => {
             const logosData = [
               { src: newLogo, className: "w-24 h-24 drop-shadow-md" },
               { src: airtableLogo, className: "w-24 h-24 rounded-2xl mix-blend-multiply drop-shadow-md object-contain" },
@@ -97,9 +98,9 @@ const Integrations = () => {
         </div>
       </motion.div>
 
-      {/* Ambient Gradient Blooms (Static on screen) */}
-      <div className="absolute top-[-10%] right-[10%] w-[500px] h-[500px] bg-purple-300 rounded-full blur-[100px] opacity-40 mix-blend-multiply pointer-events-none z-0"></div>
-      <div className="absolute top-[0%] right-[-10%] w-[600px] h-[600px] bg-orange-200 rounded-full blur-[120px] opacity-50 mix-blend-multiply pointer-events-none z-0"></div>
+      {/* Ambient Gradient Blooms (Static on screen, scaled for mobile) */}
+      <div className="absolute top-[-10%] right-[10%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-purple-300 rounded-full blur-[80px] md:blur-[100px] opacity-40 mix-blend-multiply pointer-events-none z-0"></div>
+      <div className="absolute top-[0%] right-[-10%] w-[350px] md:w-[600px] h-[350px] md:h-[600px] bg-orange-200 rounded-full blur-[90px] md:blur-[120px] opacity-50 mix-blend-multiply pointer-events-none z-0"></div>
 
       {/* Content overlay */}
       <motion.div 
@@ -107,13 +108,13 @@ const Integrations = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.3 }}
         transition={{ duration: 1.0, ease: "easeOut" }}
-        className="w-full relative z-10 flex flex-col items-center flex-grow pt-[4%] px-8"
+        className="w-full relative z-10 flex flex-col items-center flex-grow pt-[10%] md:pt-[4%] px-4 sm:px-8"
       >
-        <div className="bg-white border border-gray-100/50 text-[#7c3aed] px-5 py-1.5 rounded-full text-[13px] font-semibold mb-6 shadow-sm backdrop-blur-sm">
+        <div className="bg-white border border-gray-100/50 text-[#7c3aed] px-4 md:px-5 py-1.5 rounded-full text-[12px] md:text-[13px] font-semibold mb-6 shadow-sm backdrop-blur-sm">
           Automate from Meetings
         </div>
 
-        <h2 className="text-[36px] lg:text-[48px] font-bold text-[#111827] mb-12 tracking-tight text-center max-w-3xl drop-shadow-sm">
+        <h2 className="text-[28px] sm:text-[36px] lg:text-[48px] font-bold text-[#111827] mb-12 tracking-tight text-center max-w-3xl drop-shadow-sm leading-tight px-2">
           Yep, Meetmind support's that
         </h2>
         
