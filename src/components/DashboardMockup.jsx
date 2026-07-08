@@ -164,35 +164,37 @@ const DashboardMockup = () => {
           <div className="flex-1 flex flex-col gap-4">
             
             {/* Video Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2 md:gap-3">
               {/* Large Cell 1 (Sarah Lee) */}
-              <div className="order-2 md:order-1 col-span-1 md:col-span-1 md:row-span-1 relative rounded-2xl overflow-hidden aspect-video md:aspect-auto h-[120px] sm:h-[140px] md:h-[180px]">
-                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&h=500&fit=crop" alt="Sarah Lee" className="w-full h-full object-cover" />
-                <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-md text-[10px] md:text-[11px] font-medium text-white shadow-sm">Sarah Lee</div>
+              <div className="order-2 md:order-1 col-span-1 md:col-span-1 md:row-span-1 relative rounded-2xl overflow-hidden aspect-video md:aspect-auto h-[85px] sm:h-[120px] md:h-[180px]">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&h=500&fit=crop" alt="Sarah Lee" className="w-full h-full object-cover object-center" />
+                <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-md text-[9px] sm:text-[10px] md:text-[11px] font-medium text-white shadow-sm">Sarah Lee</div>
               </div>
               
               {/* Large Cell 2 (Active Speaker - John Doe) */}
-              <div className="order-1 md:order-2 col-span-2 md:col-span-2 relative rounded-2xl overflow-hidden aspect-video md:aspect-auto h-[180px] sm:h-[220px] md:h-[180px] ring-2 ring-[#e890f5]">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=500&fit=crop" alt="John Doe" className="w-full h-full object-cover" />
-                <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-md text-[10px] md:text-[11px] font-medium text-white shadow-sm">John Doe</div>
+              <div className="order-1 md:order-2 col-span-2 md:col-span-2 flex justify-center">
+                <div className="relative rounded-2xl overflow-hidden aspect-video md:aspect-auto h-[150px] sm:h-[200px] md:h-[180px] w-full ring-2 ring-[#e890f5]">
+                  <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&h=500&fit=crop" alt="John Doe" className="w-full h-full object-cover object-[center_15%] md:object-center" />
+                  <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-md text-[10px] md:text-[11px] font-medium text-white shadow-sm">John Doe</div>
+                </div>
               </div>
 
               {/* Small Cell 1 (Alex Brown) */}
-              <div className="order-3 col-span-1 relative rounded-2xl overflow-hidden aspect-video md:aspect-auto h-[120px] sm:h-[140px] md:h-[120px]">
-                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop" alt="Alex Brown" className="w-full h-full object-cover" />
-                <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-md text-[10px] md:text-[11px] font-medium text-white shadow-sm">Alex Brown</div>
+              <div className="order-3 col-span-1 relative rounded-2xl overflow-hidden aspect-video md:aspect-auto h-[85px] sm:h-[120px] md:h-[120px]">
+                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop" alt="Alex Brown" className="w-full h-full object-cover object-top" />
+                <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-md text-[9px] sm:text-[10px] md:text-[11px] font-medium text-white shadow-sm">Alex Brown</div>
               </div>
 
               {/* Small Cell 2 (Michael Johnson) */}
-              <div className="order-4 col-span-1 relative rounded-2xl overflow-hidden aspect-video md:aspect-auto h-[120px] sm:h-[140px] md:h-[120px]">
-                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" alt="Michael Johnson" className="w-full h-full object-cover" />
-                <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-md text-[10px] md:text-[11px] font-medium text-white shadow-sm">Michael Johnson</div>
+              <div className="order-4 col-span-1 relative rounded-2xl overflow-hidden aspect-video md:aspect-auto h-[85px] sm:h-[120px] md:h-[120px]">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" alt="Michael Johnson" className="w-full h-full object-cover object-[center_20%]" />
+                <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-md text-[9px] sm:text-[10px] md:text-[11px] font-medium text-white shadow-sm">Michael Johnson</div>
               </div>
 
               {/* Small Cell 3 (Jane Smith) */}
-              <div className="order-5 col-span-1 relative rounded-2xl overflow-hidden aspect-video md:aspect-auto h-[120px] sm:h-[140px] md:h-[120px]">
-                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" alt="Jane Smith" className="w-full h-full object-cover" />
-                <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-md text-[10px] md:text-[11px] font-medium text-white shadow-sm">Jane Smith</div>
+              <div className="order-5 col-span-1 relative rounded-2xl overflow-hidden aspect-video md:aspect-auto h-[85px] sm:h-[120px] md:h-[120px]">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" alt="Jane Smith" className="w-full h-full object-cover object-[center_10%]" />
+                <div className="absolute bottom-2 left-2 md:bottom-3 md:left-3 bg-black/50 backdrop-blur-sm px-2 py-1 rounded-md text-[9px] sm:text-[10px] md:text-[11px] font-medium text-white shadow-sm">Jane Smith</div>
               </div>
             </div>
 
